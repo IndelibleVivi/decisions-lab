@@ -47,7 +47,7 @@ SNAPSHOT_FILES = (
 ASSETS = ('LICENSE', 'site/style.css', 'site/filter.js', 'site/reader.js', 'site/lab.js', 'site/field.js', 'site/evidence.js', 'site/sculpture.js', 'site/atlas.js', 'site/theme.js', 'site/flow.svg',
           'experiments/api-capabilities/suite.json', 'experiments/api-capabilities/example-responses.json',
           'catalog/capabilities.json', 'research/2026-10-22/updates.json', 'research/2026-10-22/public_probe_protocol.json',
-          'catalog/index.json', 'catalog/recipes.json', 'research/2026-10-15/updates.json', 'research/2026-10-20/updates.json', 'experiments/typed-values/examples.json', 'site/recipes.js', 'site/pixels.js', 'site/lettering.js', 'site/motion.js', 'site/studio.js', 'site/studio.css', 'experiments/next-action/cases.json') + tuple(
+          'catalog/index.json', 'catalog/recipes.json', 'research/2026-10-15/updates.json', 'research/2026-10-20/updates.json', 'experiments/typed-values/examples.json', 'site/recipes.js', 'site/pixels.js', 'site/lettering.js', 'site/motion.js', 'site/studio.js', 'site/studio.css', 'site/reading-desk-core.js', 'site/reading-desk-storage.js', 'site/reading-desk.js', 'site/reading-desk.css', 'experiments/next-action/cases.json') + tuple(
               'site/fonts/' + f for f in ('OFL-1.1.txt', 'README.md',
                                           'space-grotesk-500-latin.woff2', 'space-grotesk-500-latin-ext.woff2',
                                           'space-grotesk-600-latin.woff2', 'space-grotesk-600-latin-ext.woff2',
@@ -152,7 +152,7 @@ def shell(title, body, current, toc=()):
     number, section, english = PAGE_CONTEXT.get(current, ('00', '研究索引', 'Index'))
     nav_items = (('index.html', '索引'), (LATEST_UPDATE_PAGE, '更新'), ('docs/playbook.html', '玩法'),
                  ('docs/projects.html', '项目'), ('experiments/api-capabilities/README.html', '实验'),
-                 ('docs/method.html', '方法'), ('index.html#research-studio', '研究台'))
+                 ('docs/method.html', '方法'), ('index.html#reading-desk', '阅读桌'))
     nav = ''.join(f'<a href="{prefix}{path}"' +
                   (' aria-current="page"' if current == path or (path.startswith('research/') and current.startswith('research/')) else '') +
                   f'>{label}</a>' for path, label in nav_items)
@@ -165,8 +165,8 @@ def shell(title, body, current, toc=()):
     sidebar = sidebar.replace(f'href="{prefix}{current.removesuffix(".html")}.md"', f'href="https://github.com/IndelibleVivi/decisions-lab/blob/main/{current.removesuffix(".html")}.md"')
     if not is_home:
         body = f'<div class="page-heading"><span>{number} / {section}</span><span>{english.upper()}</span></div>{toc_html}<div class="reading-layout">{sidebar}<article>{body}</article></div>'
-    lab_script = ''.join(f'<script defer src="{asset(path)}"></script>' for path in ('site/sculpture.js', 'site/atlas.js', 'site/field.js', 'site/evidence.js', 'site/lab.js', 'site/recipes.js', 'site/pixels.js', 'site/motion.js', 'site/lettering.js', 'site/studio.js')) if is_home else ''
-    studio_head = f'<meta name="studio-token" content=""><link rel="stylesheet" href="{asset("site/studio.css")}">' if is_home else ''
+    lab_script = ''.join(f'<script defer src="{asset(path)}"></script>' for path in ('site/sculpture.js', 'site/atlas.js', 'site/field.js', 'site/evidence.js', 'site/lab.js', 'site/recipes.js', 'site/pixels.js', 'site/motion.js', 'site/lettering.js', 'site/studio.js', 'site/reading-desk-core.js', 'site/reading-desk-storage.js', 'site/reading-desk.js')) if is_home else ''
+    studio_head = f'<meta name="studio-token" content=""><link rel="stylesheet" href="{asset("site/studio.css")}"><link rel="stylesheet" href="{asset("site/reading-desk.css")}">' if is_home else ''
     return f'''<!doctype html>
 <html lang="{'en' if is_en else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Decisions Lab</title><meta name="description" content="决策模型、API 契约和可复现实验。"><meta name="theme-color" content="#f6f2e9"><script src="{asset('site/theme.js')}"></script><link rel="icon" href="data:,"><link rel="stylesheet" href="{asset('site/style.css')}">{studio_head}<script defer src="{asset('site/filter.js')}"></script><script defer src="{asset('site/reader.js')}"></script>{lab_script}<noscript><style>.evidence-pixels{{display:none}}.evidence-stage{{display:block}}</style></noscript></head>
 <body class="{'is-home' if is_home else 'is-reader'}"><a class="skip" href="#content">{'Skip to content' if is_en else '跳到正文'}</a>

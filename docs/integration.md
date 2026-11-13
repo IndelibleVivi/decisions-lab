@@ -1,6 +1,8 @@
 # 从实验接到自己的工作流
 
-第一条值得接的路径是“新资料或变更 → 推荐下一步核对动作”。输入有限、建议可检查、反馈能回到实验，而且不必让模型直接接管文件、记忆或执行器。
+已经可直接使用的路径是首页[阅读桌](studio.md#阅读桌)：用自己的原文、条件和结论做可保存的假设比较，默认无模型调用。它保留人工判断，不自动检查真实材料充分性。
+
+对于模型工作流，第一条候选接入路径是“新资料或变更 → 推荐下一步核对动作”。输入有限、建议可检查、反馈能回到实验，而且不必让模型直接接管文件、记忆或执行器。
 
 想换一个入口，可以从[20 种玩法](playbook.md)选择 NPC 行为、互动叙事、阅读路径、素材整理或工具路由；每项都有现成项目和可检查的第一步。具体请求请结合[10-15 API 增量与原生示例](../research/2026-10-15/README.md)，不要把首页复制的通用任务 JSON 直接当成 provider 的请求体。
 
@@ -18,7 +20,7 @@
 
 模型返回一个 action ID 和原生概率/置信度；代码先校验 contract，再呈现建议、原文位置与上下文。操作者选择采纳、改选或补充上下文。只有执行端自己的权限与前置条件允许时，后续工具才执行动作。
 
-本仓库已实现 next-action 的合成输入到记录、重放、评估路径及需显式开启的 collector；typed-values 使用独立的离线导入与评分路径；[api-lab](../experiments/api-capabilities/README.md)另有规则编译、概率组合、视觉 criteria 的多问题离线请求／导入／重评，不自动进行网络采集。`research collect` 复用这些 retained requests，`research ledger/compare` 提供外层失败/重复/损失视图；规则 repair 是已实现的离线有限流程。[主动取证](../experiments/active-evidence/README.md)另已贯通本地有限环境的 query/reveal、后续原生回合和终局评分；完整 typed DAG、开放资料查询、人类反馈与上图右端的实际执行仍是**接入设计**，尚未接入任何生产系统。
+本仓库已实现 next-action 的合成输入到记录、重放、评估路径及需显式开启的 collector；typed-values 使用独立的离线导入与评分路径；[api-lab](../experiments/api-capabilities/README.md)另有规则编译、概率组合、视觉 criteria 的多问题离线请求／导入／重评，不自动进行网络采集。`research collect` 复用这些 retained requests，`research ledger/compare` 提供外层失败/重复/损失视图；规则 repair 是已实现的离线有限流程。[主动取证](../experiments/active-evidence/README.md)另已贯通本地有限环境的 query/reveal、后续原生回合和终局评分；[typed DAG](../experiments/typed-dag/README.md)已完成有限串行工作流与独立日期实采；开放资料查询、人类反馈与上图右端的实际执行仍是接入设计，尚未接入任何生产系统。
 
 ## 采用顺序
 
@@ -36,7 +38,7 @@
 2. **旁路建议**：经授权后，真实工作流继续原样运行，模型只给建议；记录人为何改选。私人上下文和记录留在接入方自己的边界内。
 3. **有限采用**：仅对已验证、低代价、可撤回的动作考虑自动化。错误代价、回退、责任人和取消方式先明确。
 
-目前处于第一阶段，有限公开合成推理的协议与观察见[原生 provider 实验](../experiments/provider-pilot/README.md)。没有进入私人工作流旁路或生产采用；不要直接把公共 benchmark 分数换成后台行动权限。
+模型采用仍处于第一阶段；阅读桌是另一个无需模型的人工阅读工具，不代表完成模型旁路或生产采用。有限公开合成推理的协议与观察见[原生 provider 实验](../experiments/provider-pilot/README.md)。没有进入私人工作流旁路或生产采用；不要直接把公共 benchmark 分数换成后台行动权限。
 
 ## 相关项目怎样用
 

@@ -59,6 +59,8 @@ E3 的 stage 关联、三路径与阶段干预由 `decision_lab/typed_dag.py` �
 
 `site/studio.html` 是首页实验 D 的片段，由同一 builder 插入；只维护这一入口。`studio.js/css` 使用现有字体、颜色、像素卡带与实验区，不生成独立欢迎页。静态 build 中的 session token 为空，不请求研究 API；本地 `studio_server` 构建并服务相同 allowlist，只向本机首页注入会话 token。新增页面必须进入 `PAGES`；研究包、源码解释器与 runs 永远不进入 allowlist。
 
+阅读桌以 `reading-desk-core.js` 为文档校验和三态推演真源，`reading-desk.js/css` 增强同一片段中的独立阅读模式。其 IndexedDB 文档不进入 Python 研究 store，不赋予原生记录来源。修改时验证 baseline/假设隔离、条件和来源引用、未知与推翻语义、JSON往返、跨页互斥、保存失败可导出以及原研究模式；新增资产进入同一 ASSETS allowlist。`reading-desk-storage.js` 持有唯一 IndexedDB 事务保存；存储不可用时保留内存编辑并提示导出，不另走无锁覆盖。
+
 修改会话行为时检查冻结/派生、revision 冲突、失败原子性、完整 planned 分母、错误条件导入、原生 provenance 和分析绑定。历史源码只来自本机 snapshot registry；导入包不能安装程序，缺少旧源码或 Python runtime 不匹配时应明确拒绝历史复现，当前重分析仍可另存结果。命令与当前边界同步 [Studio 操作说明](studio.md)、中英文 README 和仓库契约。
 
 ## 图形与外观的维护边界
